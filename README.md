@@ -1,2 +1,20 @@
-# TOEFL-AI-Tutor
-A  TOEFL Tutor for student to practice TOEFL
+# 托福檢定助教
+
+## 解決問題
+在準備托福檢定時，網路資源分散，且若沒有人可以協助批改寫作或是口說，容易不知道該往何方向去改進，因此希望能夠透過這個平台，協助要準備托福的學生順利完成考試！
+
+## 目標功能
+- 協助出題
+- 批改題目
+- 模擬考試情境（錄音+計時器）
+
+## 技術實作
+- Html: 網頁平台設計
+- Flask: 串接前後端
+- Python: 處理功能操作
+- Gemini pro: 協助擔任助教的角色，給予建議以及出題方向
+    - 口說：用歷屆題目作為prompt讓llm參考出題方向以及格式
+    - 寫作：給予評分標準以及範文讓llm知道該如何評分
+
+## 架構圖
+![Interface](https://hackmd.io/_uploads/ByeKWc2bZl.jpg)

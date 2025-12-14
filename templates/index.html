@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL AI Tutor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 TOEFL AI 助教</h1>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('speaking')">🗣️ 口說練習</button>
+            <button class="tab-btn" onclick="switchTab('writing')">✍️ 寫作練習</button>
+        </div>
+
+        <div id="speaking-area" class="practice-area">
+            <div class="card question-section">
+                <h3>🗣️ 口說題目：</h3>
+                <div id="q-box-speaking">
+                    <p id="question-speaking" style="font-size: 1.1em; font-weight: 500;">尚未生成題目...</p>
+                    <button id="generate-btn" class="primary-btn" style="margin-top: 10px;">✨ 生成口說題目</button>
+                </div>
+            </div>
+
+            <h3 id="status-display" style="text-align: center; color: #7f8c8d;">等待開始...</h3>
+            
+            <div class="timer-display" id="timer-display">00:00</div>
+            
+            <div class="controls">
+                <button id="start-practice-btn" class="action-btn" style="background-color: #f39c12;">🚀 開始計時 (15s準備+45s錄音)</button>
+                
+                <button id="stop-btn" class="action-btn" disabled>⏹️ 停止錄音</button>
+            </div>
+            
+            <audio id="audio-playback" controls style="display:none; margin-top: 15px; width: 100%;"></audio>
+            <button id="submit-speaking-btn" class="submit-btn" style="display:none;">提交評分</button>
+
+        </div>
+
+        <div id="writing-area" class="practice-area" style="display:none;">
+            <div id="q-box-writing" style="display: none;">
+                <p class="question-label">✍️ 寫作練習模式：</p>
+                <p style="color: #7f8c8d;">請自行準備題目，並將完成的文章存成文字檔 (.txt) 上傳批改。</p>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; border: 2px dashed #bdc3c7; text-align: center; margin-bottom: 15px;">
+                <p style="margin-bottom: 10px;">請上傳你的作文檔案 (.txt)</p>
+                <input type="file" id="writing-file" accept=".txt" style="font-size: 1em;">
+            </div>
+
+            <p style="text-align: center; color: #999;">或是直接貼上內容：</p>
+            <textarea id="writing-input" placeholder="如果不使用檔案上傳，也可以直接在此輸入..."></textarea>
+            
+            <button id="submit-writing-btn" class="submit-btn">📝 上傳並提交批改</button>
+            
+        </div>
+
+        <div class="card feedback-section" id="feedback-card" style="display:none;">
+            <h3>🤖 AI 評分與建議</h3>
+            
+            <div id="feedback-area-speaking">
+                <h4 style="color: #3498db; margin-top: 0;">🗣️ 口說分析報告</h4>
+                <div id="feedback-content-speaking" class="markdown-body">
+                    <p style="color: #bdc3c7;">(尚未提交錄音...)</p>
+                </div>
+            </div>
+
+            <div id="feedback-area-writing" style="display:none;">
+                <h4 style="color: #27ae60; margin-top: 0;">✍️ 寫作批改報告</h4>
+                <div id="feedback-content-writing" class="markdown-body">
+                    <p style="color: #bdc3c7;">(尚未提交文章...)</p>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
